@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufacturing MIS Command Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Inter',sans-serif;
+background:linear-gradient(135deg,#f4f7fb,#edfdf5,#ffffff,#eef8ff);
+color:#0f172a;
+overflow-x:hidden;
+}
+
+.panel{
+background:rgba(255,255,255,0.88);
+border:1px solid rgba(15,23,42,0.06);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 40px rgba(15,23,42,0.06);
+}
+
+.card-hover{
+transition:all .35s ease;
+}
+
+.card-hover:hover{
+transform:translateY(-6px);
+box-shadow:0 25px 50px rgba(16,185,129,0.12);
+}
+
+.chart-wrap{
+position:relative;
+height:340px;
+width:100%;
+}
+
+.grid-bg{
+background-image: radial-gradient(rgba(15,23,42,0.05) 1px, transparent 1px);
+background-size: 18px 18px;
+}
+</style>
+</head>
+<body class="grid-bg min-h-screen p-6">
+
+<div class="max-w-[1850px] mx-auto space-y-6">
+
+<!-- HERO -->
+<div class="relative overflow-hidden rounded-[40px] bg-gradient-to-r from-slate-950 via-emerald-950 to-cyan-900 p-10 text-white shadow-2xl">
+
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-400/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-400/10 rounded-full blur-3xl"></div>
+
+<div class="relative z-10 flex flex-col xl:flex-row justify-between gap-10">
+
+<div class="max-w-3xl">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-20 h-20 rounded-3xl bg-white/10 backdrop-blur-lg flex items-center justify-center text-4xl font-black border border-white/10">
+M
+</div>
+<div>
+<h1 class="text-6xl font-black tracking-tight leading-tight">
+Manufacturing MIS Command Center
+</h1>
+<p class="text-slate-300 text-xl mt-3">
+Executive-grade monthly intelligence platform for Sales, Operations, Finance & Workforce performance.
+</p>
+</div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-10">
+
+<div class="bg-white/10 backdrop-blur-lg rounded-3xl p-5 border border-white/10">
+<p class="text-slate-300 text-sm">Company Revenue</p>
+<h2 class="text-4xl font-black mt-3">₹18.4Cr</h2>
+<p class="text-emerald-300 mt-2">↑ 14% MOM</p>
+</div>
+
+<div class="bg-white/10 backdrop-blur-lg rounded-3xl p-5 border border-white/10">
+<p class="text-slate-300 text-sm">Production Efficiency</p>
+<h2 class="text-4xl font-black mt-3">92%</h2>
+<p class="text-cyan-300 mt-2">Above Target</p>
+</div>
+
+<div class="bg-white/10 backdrop-blur-lg rounded-3xl p-5 border border-white/10">
+<p class="text-slate-300 text-sm">EBITDA Margin</p>
+<h2 class="text-4xl font-black mt-3">18.2%</h2>
+<p class="text-yellow-300 mt-2">Healthy Margin</p>
+</div>
+
+<div class="bg-white/10 backdrop-blur-lg rounded-3xl p-5 border border-white/10">
+<p class="text-slate-300 text-sm">Cash Position</p>
+<h2 class="text-4xl font-black mt-3">₹5.8Cr</h2>
+<p class="text-emerald-300 mt-2">Stable Liquidity</p>
+</div>
+
+</div>
+</div>
+
+<div class="xl:w-[420px]">
+<div class="bg-white text-slate-900 rounded-[32px] p-7 shadow-2xl">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-2xl font-black">Board Snapshot</h2>
+<p class="text-slate-500 mt-1">5-minute executive overview</p>
+</div>
+<span class="bg-emerald-100 text-emerald-600 px-4 py-2 rounded-2xl text-sm font-bold">LIVE</span>
+</div>
+
+<div class="space-y-5">
+<div class="flex justify-between items-center pb-4 border-b border-slate-100">
+<div>
+<h3 class="font-bold">Sales Achievement</h3>
+<p class="text-slate-500 text-sm">MTD vs Target</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-emerald-600">104%</p>
+<p class="text-emerald-500 text-sm">Target Hit</p>
+</div>
+</div>
+
+<div class="flex justify-between items-center pb-4 border-b border-slate-100">
+<div>
+<h3 class="font-bold">Operations Efficiency</h3>
+<p class="text-slate-500 text-sm">Capacity Utilization</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-cyan-600">91%</p>
+<p class="text-cyan-500 text-sm">Optimized</p>
+</div>
+</div>
+
+<div class="flex justify-between items-center pb-4 border-b border-slate-100">
+<div>
+<h3 class="font-bold">Working Capital Days</h3>
+<p class="text-slate-500 text-sm">Finance Health</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-yellow-500">42</p>
+<p class="text-yellow-500 text-sm">Within Control</p>
+</div>
+</div>
+
+<div class="flex justify-between items-center">
+<div>
+<h3 class="font-bold">Quality Pass Rate</h3>
+<p class="text-slate-500 text-sm">Operations</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-red-500">96.8%</p>
+<p class="text-red-400 text-sm">Needs Monitoring</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
+
+<div class="panel rounded-3xl p-6 card-hover bg-gradient-to-br from-emerald-50 to-white">
+<p class="text-slate-500 text-sm uppercase tracking-widest">Revenue Per Salesperson</p>
+<h2 class="text-5xl font-black mt-4 text-emerald-600">₹24L</h2>
+<p class="text-emerald-500 mt-3">High productivity</p>
+</div>
+
+<div class="panel rounded-3xl p-6 card-hover bg-gradient-to-br from-cyan-50 to-white">
+<p class="text-slate-500 text-sm uppercase tracking-widest">New Customers</p>
+<h2 class="text-5xl font-black mt-4 text-cyan-600">128</h2>
+<p class="text-cyan-500 mt-3">This month</p>
+</div>
+
+<div class="panel rounded-3xl p-6 card-hover bg-gradient-to-br from-red-50 to-white">
+<p class="text-slate-500 text-sm uppercase tracking-widest">Downtime Hours</p>
+<h2 class="text-5xl font-black mt-4 text-red-500">42h</h2>
+<p class="text-red-400 mt-3">Reduced by 11%</p>
+</div>
+
+<div class="panel rounded-3xl p-6 card-hover bg-gradient-to-br from-yellow-50 to-white">
+<p class="text-slate-500 text-sm uppercase tracking-widest">Pipeline Value</p>
+<h2 class="text-5xl font-black mt-4 text-yellow-500">₹32Cr</h2>
+<p class="text-yellow-500 mt-3">Projected growth</p>
+</div>
+
+<div class="panel rounded-3xl p-6 card-hover bg-gradient-to-br from-indigo-50 to-white">
+<p class="text-slate-500 text-sm uppercase tracking-widest">Collections</p>
+<h2 class="text-5xl font-black mt-4 text-indigo-600">₹12Cr</h2>
+<p class="text-indigo-500 mt-3">Strong inflow</p>
+</div>
+
+</div>
+
+<!-- ANALYTICS -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+<div class="panel rounded-[32px] p-7 xl:col-span-8">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-3xl font-black">Enterprise Performance Trend</h2>
+<p class="text-slate-500 mt-2">Cross-functional MIS movement across departments</p>
+</div>
+<span class="bg-emerald-100 text-emerald-600 px-5 py-3 rounded-2xl font-bold">EXECUTIVE VIEW</span>
+</div>
+<div class="chart-wrap">
+<canvas id="enterpriseTrendChart"></canvas>
+</div>
+</div>
+
+<div class="panel rounded-[32px] p-7 xl:col-span-4 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-3xl font-black">MIS Health Index</h2>
+<p class="text-slate-400 mt-2">Overall business health score</p>
+</div>
+</div>
+<div class="chart-wrap">
+<canvas id="healthGaugeChart"></canvas>
+</div>
+</div>
+
+</div>
+
+<!-- DEPARTMENTAL -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+<div class="panel rounded-[32px] p-7 bg-gradient-to-br from-emerald-50 to-white">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-3xl font-black">Sales MIS</h2>
+<p class="text-slate-500 mt-2">Revenue, customers & pipeline</p>
+</div>
+<div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg">₹</div>
+</div>
+
+<div class="space-y-5">
+<div class="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm">
+<div class="flex justify-between">
+<div>
+<p class="text-slate-500 text-sm">Revenue Achievement</p>
+<h3 class="text-4xl font-black mt-2 text-emerald-600">104%</h3>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-sm">MOM</p>
+<p class="text-emerald-500 font-bold">+14%</p>
+</div>
+</div>
+</div>
+
+<div class="chart-wrap !h-[220px]">
+<canvas id="salesChart"></canvas>
+</div>
+</div>
+</div>
+
+<div class="panel rounded-[32px] p-7 bg-gradient-to-br from-cyan-50 to-white">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-3xl font-black">Operations MIS</h2>
+<p class="text-slate-500 mt-2">Production & efficiency analytics</p>
+</div>
+<div class="w-14 h-14 rounded-2xl bg-cyan-500 text-white flex items-center justify-center text-2xl shadow-lg">⚙️</div>
+</div>
+
+<div class="space-y-5">
+<div class="bg-white rounded-3xl p-5 border border-cyan-100 shadow-sm">
+<div class="flex justify-between">
+<div>
+<p class="text-slate-500 text-sm">Capacity Utilization</p>
+<h3 class="text-4xl font-black mt-2 text-cyan-600">91%</h3>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-sm">Quality Pass</p>
+<p class="text-cyan-500 font-bold">96.8%</p>
+</div>
+</div>
+</div>
+
+<div class="chart-wrap !h-[220px]">
+<canvas id="operationsChart"></canvas>
+</div>
+</div>
+</div>
+
+<div class="panel rounded-[32px] p-7 bg-gradient-to-br from-indigo-50 to-white">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-3xl font-black">Finance MIS</h2>
+<p class="text-slate-500 mt-2">Cashflow & profitability</p>
+</div>
+<div class="w-14 h-14 rounded-2xl bg-indigo-500 text-white flex items-center justify-center text-2xl shadow-lg">📊</div>
+</div>
+
+<div class="space-y-5">
+<div class="bg-white rounded-3xl p-5 border border-indigo-100 shadow-sm">
+<div class="flex justify-between">
+<div>
+<p class="text-slate-500 text-sm">EBITDA Margin</p>
+<h3 class="text-4xl font-black mt-2 text-indigo-600">18.2%</h3>
+</div>
+<div class="text-right">
+<p class="text-slate-400 text-sm">Cash Balance</p>
+<p class="text-indigo-500 font-bold">₹5.8Cr</p>
+</div>
+</div>
+</div>
+
+<div class="chart-wrap !h-[220px]">
+<canvas id="financeChart"></canvas>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- EXECUTIVE TABLE -->
+<div class="panel rounded-[36px] p-8 overflow-auto">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-4xl font-black">Executive KPI Intelligence Matrix</h2>
+<p class="text-slate-500 mt-2">Top board-level KPIs for strategic review</p>
+</div>
+<div class="bg-slate-900 text-white px-6 py-4 rounded-3xl shadow-xl">
+<p class="text-slate-400 text-sm">Reporting Month</p>
+<h3 class="text-2xl font-black mt-1">May 2026</h3>
+</div>
+</div>
+
+<table class="w-full min-w-[1600px] text-sm">
+<thead>
+<tr class="border-b border-slate-200 text-slate-500 uppercase tracking-widest text-xs">
+<th class="pb-5 text-left">KPI</th>
+<th class="pb-5 text-left">Department</th>
+<th class="pb-5 text-left">Actual</th>
+<th class="pb-5 text-left">Target</th>
+<th class="pb-5 text-left">Achievement</th>
+<th class="pb-5 text-left">MOM Change</th>
+<th class="pb-5 text-left">Status</th>
+<th class="pb-5 text-left">Business Insight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-slate-100 hover:bg-emerald-50 transition-all">
+<td class="py-6 font-bold">Revenue Growth</td>
+<td>Sales</td>
+<td class="font-semibold">₹18.4Cr</td>
+<td>₹17.6Cr</td>
+<td class="text-emerald-600 font-black">104%</td>
+<td class="text-emerald-500">+14%</td>
+<td><span class="bg-emerald-100 text-emerald-600 px-4 py-2 rounded-full text-xs font-bold">GREEN</span></td>
+<td class="text-slate-500">Strong market acquisition momentum</td>
+</tr>
+
+<tr class="border-b border-slate-100 hover:bg-red-50 transition-all">
+<td class="py-6 font-bold">Downtime Hours</td>
+<td>Operations</td>
+<td class="font-semibold">42h</td>
+<td>30h</td>
+<td class="text-red-500 font-black">71%</td>
+<td class="text-red-400">+9%</td>
+<td><span class="bg-red-100 text-red-500 px-4 py-2 rounded-full text-xs font-bold">RED</span></td>
+<td class="text-slate-500">Maintenance issue impacting efficiency</td>
+</tr>
+
+<tr class="border-b border-slate-100 hover:bg-cyan-50 transition-all">
+<td class="py-6 font-bold">Collections</td>
+<td>Finance</td>
+<td class="font-semibold">₹12Cr</td>
+<td>₹11.2Cr</td>
+<td class="text-cyan-600 font-black">107%</td>
+<td class="text-cyan-500">+18%</td>
+<td><span class="bg-cyan-100 text-cyan-600 px-4 py-2 rounded-full text-xs font-bold">GREEN</span></td>
+<td class="text-slate-500">Improved receivable efficiency</td>
+</tr>
+
+<tr class="hover:bg-yellow-50 transition-all">
+<td class="py-6 font-bold">Quality Pass Rate</td>
+<td>Operations</td>
+<td class="font-semibold">96.8%</td>
+<td>98%</td>
+<td class="text-yellow-500 font-black">98%</td>
+<td class="text-yellow-500">-2%</td>
+<td><span class="bg-yellow-100 text-yellow-600 px-4 py-2 rounded-full text-xs font-bold">AMBER</span></td>
+<td class="text-slate-500">Requires process optimization review</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+
+const commonOptions={
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{labels:{color:'#475569'}}},
+scales:{
+x:{ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,0.1)'}},
+y:{ticks:{color:'#64748b'},grid:{color:'rgba(148,163,184,0.1)'}}
+}
+};
+
+new Chart(document.getElementById('enterpriseTrendChart').getContext('2d'),{
+type:'line',
+data:{
+labels:['Jan','Feb','Mar','Apr','May'],
+datasets:[
+{label:'Sales',data:[12,14,15,16,18],borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.08)',fill:true,tension:.4},
+{label:'Operations',data:[82,84,88,90,92],borderColor:'#06b6d4',tension:.4},
+{label:'Finance',data:[8,10,11,13,14],borderColor:'#6366f1',tension:.4}
+]
+},
+options:commonOptions
+});
+
+new Chart(document.getElementById('healthGaugeChart').getContext('2d'),{
+type:'doughnut',
+data:{
+labels:['Healthy','Risk'],
+datasets:[{data:[84,16],backgroundColor:['#10b981','#ef4444'],borderWidth:0}]
+},
+options:{responsive:true,maintainAspectRatio:false,cutout:'78%',plugins:{legend:{display:false}}}
+});
+
+new Chart(document.getElementById('salesChart').getContext('2d'),{
+type:'bar',
+data:{labels:['North','South','West','East'],datasets:[{label:'Revenue ₹Cr',data:[4.2,5.6,3.8,4.8],backgroundColor:['#10b981','#22c55e','#34d399','#6ee7b7'],borderRadius:12}]},
+options:commonOptions
+});
+
+new Chart(document.getElementById('operationsChart').getContext('2d'),{
+type:'radar',
+data:{labels:['Output','Quality','Delivery','Utilization','Efficiency'],datasets:[{label:'Operations Index',data:[92,97,88,91,89],backgroundColor:'rgba(6,182,212,0.2)',borderColor:'#06b6d4'}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#475569'}}},scales:{r:{grid:{color:'rgba(148,163,184,0.15)'},pointLabels:{color:'#475569'},ticks:{display:false}}}}
+});
+
+new Chart(document.getElementById('financeChart').getContext('2d'),{
+type:'bar',
+data:{labels:['Revenue','EBITDA','Collections','Cash'],datasets:[{label:'₹ Cr',data:[18.4,3.2,12,5.8],backgroundColor:['#6366f1','#818cf8','#a5b4fc','#c7d2fe'],borderRadius:12}]},
+options:commonOptions
+});
+
+});
+</script>
+
+</body>
+</html>
